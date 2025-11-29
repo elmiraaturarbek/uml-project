@@ -1,0 +1,69 @@
+@startuml
+skinparam componentStyle rectangle
+
+title Logistics Management System - Component Diagram
+
+' =============================
+' FRONTEND
+' =============================
+package "Frontend" {
+    [Web Client]
+    [Courier Mobile App]
+}
+
+' =============================
+' BACKEND (MAIN LOGIC)
+' =============================
+package "Backend" {
+    [Order Service]
+    [Delivery Service]
+    [Warehouse Service]
+    [Integration Service]
+    [Notification Service]
+    [Analytics Service]
+    [Return Service]
+    [Monitoring & Logging]
+}
+
+' =============================
+' DATABASE
+' =============================
+database "Main Database" as DB
+
+' =============================
+' EXTERNAL SYSTEMS
+' =============================
+[Route Optimization Module]
+[Courier API]
+[External Payment Gateway]
+
+' =============================
+' CONNECTIONS
+' =============================
+
+' Frontend → Backend
+Web Client --> Order Service : REST API
+Courier Mobile App --> Delivery Service : REST API
+
+' Backend → Database
+Order Service --> DB
+Delivery Service --> DB
+Warehouse Service --> DB
+Analytics Service --> DB
+Return Service --> DB
+
+' Backend → Internal modules
+Order Service --> Notification Service
+Delivery Service --> Notification Service
+
+Order Service --> Route Optimization Module
+Delivery Service --> Courier API
+Order Service --> External Payment Gateway
+
+' Monitoring → All services
+Monitoring & Logging --> Order Service
+Monitoring & Logging --> Delivery Service
+Monitoring & Logging --> Warehouse Service
+Monitoring & Logging --> Analytics Service
+
+@enduml

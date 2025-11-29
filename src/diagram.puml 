@@ -1,0 +1,172 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+title UML Class Diagram - E-commerce System
+
+' =====================
+' ABSTRACT USER
+' =====================
+abstract class User {
+    - id: int
+    - name: String
+    - email: String
+    - phone: String
+    - address: String
+    - role: String
+    + register()
+    + login()
+    + updateData()
+}
+
+' =====================
+' CLIENT
+' =====================
+class Client {
+    - loyaltyPoints: int
+    + addLoyaltyPoints(points: int)
+    + viewOrderHistory()
+}
+
+' =====================
+' ADMIN
+' =====================
+class Administrator {
+    - adminLevel: int
+    + logAction(action: String)
+    + manageProduct()
+}
+
+' =====================
+' CATEGORY
+' =====================
+class Category {
+    - id: int
+    - title: String
+    - description: String
+}
+
+' =====================
+' PRODUCT
+' =====================
+class Product {
+    - id: int
+    - title: String
+    - description: String
+    - price: double
+    - stock: int
+    + create()
+    + update()
+    + delete()
+}
+
+' =====================
+' ORDER ITEM
+' =====================
+class OrderItem {
+    - quantity: int
+    - product: Product
+    + totalPrice(): double
+}
+
+' =====================
+' PROMO CODE
+' =====================
+class PromoCode {
+    - code: String
+    - discountPercent: int
+    - expirationDate: Date
+    + apply(total: double): double
+}
+
+' =====================
+' CART
+' =====================
+class Cart {
+    - client: Client
+    - items: List<OrderItem>
+    + addProduct(p: Product, qty: int)
+    + removeProduct(p: Product)
+    + calculateTotal(): double
+}
+
+' =====================
+' ORDER
+' =====================
+class Order {
+    - id: int
+    - createdAt: Date
+    - status: String
+    - client: Client
+    - items: List<OrderItem>
+    - sum: double
+    + place()
+    + cancel()
+    + pay()
+}
+
+' =====================
+' PAYMENT
+' =====================
+class Payment {
+    - id: int
+    - type: String
+    - amount: double
+    - status: String
+    - date: Date
+    + process()
+    + refund()
+}
+
+' =====================
+' COURIER & DELIVERY
+' =====================
+class Courier {
+    - id: int
+    - name: String
+    - phone: String
+}
+
+class Delivery {
+    - id: int
+    - address: String
+    - status: String
+    - courier: Courier
+    + send()
+    + track()
+    + complete()
+}
+
+' =====================
+' REVIEW
+' =====================
+class Review {
+    - id: int
+    - rating: int
+    - comment: String
+    - client: Client
+    - product: Product
+}
+
+' ==============
+' RELATIONSHIPS
+' ==============
+User <|-- Client
+User <|-- Administrator
+
+Category o-- Product
+Product o-- OrderItem
+Order o-- OrderItem
+Order --> Payment
+Order --> Delivery
+
+Client --> Order
+Client --> Review
+
+Product --> Review
+
+Cart --> Client
+Cart --> OrderItem
+
+Delivery --> Courier
+
+@enduml
